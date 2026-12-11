@@ -13,7 +13,7 @@ function App() {
   const [Data, setData] = useState();
   const [Datasyna, setDatasyna] = useState();
   const [DataValittu, setDataValittu] = useState();
-  const [DataSuodatettu, setDataSuodatettu] = useState(false);
+  const [HakuEhdot, setHakuEhdot] = useState("")
 
 
 
@@ -47,14 +47,49 @@ function App() {
   }
 
 
-  const dataHaku = () => {
+  const dataHakuPaalla = () => {
 
-    setDataSuodatettu(!DataSuodatettu)
 
-    console.log(DataSuodatettu)
+    //Suodatus toiminto tähän
+
+
+
+       /* https://www.geeksforgeeks.org/reactjs/how-to-implement-search-filter-functionality-in-reactjs/
+
+
+        Tähän setDatasynan muokkaus ja alemmalle ochange osuuteen itse dataSynan.map -toiminto???
+
+        tai
+
+        haku-lisäpainike, joka hahmontaa map-toiminnolla ruudulle tarvittavat ja onchange vain muokkaa joko Datasynaa tai sitten kokonaan uutta muuttujaa
+        */
+
+        if (HakuEhdot === "") { 
+              setDatasyna([])
+
+            }
+        else {
+                  const suodatettuLuettelo = Data.filter((item) => {
+                  if (item.toLowerCase()
+                    .includes(HakuEhdot.toLowerCase())) { return item; }
+        })
+
+        setDatasyna(suodatettuLuettelo);
+        }
+
+
+
+        console.log(HakuEhdot)
 
 
   }
+
+  const dataHakuPois = () => {
+
+    
+
+  }
+
 
 
   useEffect(() => {
@@ -94,27 +129,48 @@ function App() {
   <Ylatunniste></Ylatunniste>
 
   <div id='hakuSuodatin'>
-  <Haku hakuKaynnissa={dataHaku}></Haku>
+
+
+  {/*<Haku hakuarvo={HakuEhdot} hakuKaynnissa={dataHakuPaalla}></Haku>*/}
+
+        <form >
+
+            <label>Haku:
+        
+                <input type="text" id="hakuKentta" placeholder="Hakukenttä" value={HakuEhdot} onChange={(e) => setHakuEhdot(e.target.value)}>
+                </input>
+
+            </label>
+
+        </form>
+
+    <button onClick={dataHakuPaalla}>Etsi</button>
+
   <Suodattimet></Suodattimet>
+  <button onClick={() => {document.getElementById("hakuKentta").value = ""}}>Tyhjennä</button>
   </div>
 
 
-    <div className='synat' onClick={dataHaku}>
+    <div className='synat'>
 
-       {Data != null ?  
-      <div>
-      {Object.keys(Data).map((valmistaja, i) => (
+       {
+       
+       Data != null ?  
 
-       <button id={valmistaja} key={i} onClick={() => setDatasyna(Data[valmistaja].map((syna, i) => (<Soittimet key={i} kuva={syna["kuva"]} vaihtoehto={syna["vaihtoehto"]} malli={syna["malli"]} lahde={syna["aaniLahde"]} suodatin={syna["suodatin"]} 
-    selitteet={syna["selitteet"]} painettuSoitinta={valittu}></Soittimet> )))}>{valmistaja}</button>
 
-      ))
-      
-      
-      //Suodattimien vaikutukset / lähdekoodi??
-      }
-    </div> 
-    :  <p>..........</p>}
+           <div>
+                 {Object.keys(Data).map((valmistaja, i) => (
+
+                        <button id={valmistaja} key={i} onClick={() => setDatasyna(Data[valmistaja].map((syna, i) => (<Soittimet key={i} kuva={syna["kuva"]} vaihtoehto={syna["vaihtoehto"]} malli={syna["malli"]} lahde={syna["aaniLahde"]} suodatin={syna["suodatin"]} 
+                        selitteet={syna["selitteet"]} painettuSoitinta={valittu}></Soittimet> )))}>{valmistaja}</button>
+                           ))
+                           }
+            </div> 
+
+
+                    
+
+        :       <p>..........</p>}
 
 
     {Datasyna}
